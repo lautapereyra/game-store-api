@@ -9,10 +9,12 @@ import gameRoutes from './routes/games.routes.js'
 const app = express();
 
 try {
+    app.use(express.json())
     app.listen(PORT);
     app.use(gameRoutes);
 
     await sequelize.sync();
+
     console.log(`Server listening on port ${PORT}`)
 
 
